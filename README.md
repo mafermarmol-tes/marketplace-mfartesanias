@@ -1,46 +1,66 @@
-# Online_Marketplace
-![demo](https://github.com/mirsazzathossain/Online_Marketplace/blob/master/demo/0.PNG)
-![demo](https://github.com/mirsazzathossain/Online_Marketplace/blob/master/demo/00.PNG)
-![demo](https://github.com/mirsazzathossain/Online_Marketplace/blob/master/demo/0000.PNG)
-![demo](https://github.com/mirsazzathossain/Online_Marketplace/blob/master/demo/000.PNG)
-## First view!! As there is no product added yet.
-![demo](https://github.com/mirsazzathossain/Online_Marketplace/blob/master/demo/1.PNG)
-## Click on "Add New Product" this form will pop up.
-![demo](https://github.com/mirsazzathossain/Online_Marketplace/blob/master/demo/2.PNG)
-## While typing it will check is the data is valid or not!! If not valid this form will not be get submitted anyhow.
-![demo](https://github.com/mirsazzathossain/Online_Marketplace/blob/master/demo/3.PNG)
-## After passing all validation steps we will finaly be able to add our new product by clicking submit button.
-![demo](https://github.com/mirsazzathossain/Online_Marketplace/blob/master/demo/5.PNG)
-## If  anytime we change our mind and not want to add product we can click cancle button to go back to product page. In both case submit or cancle you will get a small notification in bottom left of your screen.
-![demo](https://github.com/mirsazzathossain/Online_Marketplace/blob/master/demo/4.PNG)
-## Now we have added a new product by clicking submit. Thats how its look like.
-![demo](https://github.com/mirsazzathossain/Online_Marketplace/blob/master/demo/6.PNG)
-## Let's add few more product!! 
-![demo](https://github.com/mirsazzathossain/Online_Marketplace/blob/master/demo/7.PNG)
-## Every single page is responsive!! Mediam size device:
-![demo](https://github.com/mirsazzathossain/Online_Marketplace/blob/master/demo/8.PNG)
-## Every single page is responsive!! Small device:
-![demo](https://github.com/mirsazzathossain/Online_Marketplace/blob/master/demo/9.PNG)
-## By clicking the name of any product we can view it as a single product!!
-![demo](https://github.com/mirsazzathossain/Online_Marketplace/blob/master/demo/10.PNG)
-## If i click on description it will show the product description!!
-![demo](https://github.com/mirsazzathossain/Online_Marketplace/blob/master/demo/11.PNG)
-## Responsive:
-![demo](https://github.com/mirsazzathossain/Online_Marketplace/blob/master/demo/13.PNG)
-## Cart view while no product in cart.
-![demo](https://github.com/mirsazzathossain/Online_Marketplace/blob/master/demo/14.PNG)
-## We can add product to cart from single product view by simply clicking add to cart. A confirmetion notification will appare in in bottom left of your screen.
-![demo](https://github.com/mirsazzathossain/Online_Marketplace/blob/master/demo/15.PNG)
-## We also can add product to cart from home page also.
-![demo](https://github.com/mirsazzathossain/Online_Marketplace/blob/master/demo/17.PNG)
-## Cart view after adding two product.
-![demo](https://github.com/mirsazzathossain/Online_Marketplace/blob/master/demo/18.PNG)
-## We can add or reduce number of product to order by pressing '-' or '+' button. It will automatically adjust total price. We can add to cart until the product stock ends.
-![demo](https://github.com/mirsazzathossain/Online_Marketplace/blob/master/demo/19.PNG)
-![demo](https://github.com/mirsazzathossain/Online_Marketplace/blob/master/demo/20.PNG)
-## To remove an item from cart please make the quantity zero by preesing '-' button. When the value eill be zero the item will be removed from cart.
-![demo](https://github.com/mirsazzathossain/Online_Marketplace/blob/master/demo/21.PNG)
-## By presing continue shopping we can look for some more product. Our navbar is also responsive.
-![demo](https://github.com/mirsazzathossain/Online_Marketplace/blob/master/demo/22.PNG)
-## Can't add more product to the cart if it is out of stock
-![demo](https://github.com/mirsazzathossain/Online_Marketplace/blob/master/demo/45545645.PNG)
+# 🧼 MF Artesanías – Marketplace de Jabones Artesanales
+
+Este proyecto es una mejora y adaptación visual del repositorio original [Online Marketplace](https://github.com/mirsazzathossain/online-marketplace), orientado a productos genéricos. Nuestra versión se ha enfocado en productos artesanales, especialmente jabones hechos a mano, con una estética visual más cálida, moderna y personalizada.
+
+---
+
+## ✨ Cambios Realizados
+
+### 🎨 Mejora Visual
+- Se cambió el título principal por uno más atractivo y acompañado de un **banner con imagen de fondo** relacionada a jabones artesanales.
+- Se agregaron **imágenes reales** de productos naturales y etiquetas visuales como “NEW” y “ONSALE”.
+
+### 🧠 Lógica del Proyecto
+- Se mejoró la lógica de carga de productos desde `localStorage`.
+- Se estructuraron mejor los datos en `productos.js`, agregando campos como: `tag`, `photo`, `description`, `quantity`, etc.
+- Se integró y actualizó correctamente el **script para el carrito** (aunque aún en proceso de mejora).
+
+### 🗃️ Limpieza de Archivos
+- Se eliminó la carpeta `demo/` que solo contenía imágenes del proyecto original.
+- Se corrigió la ruta del archivo `productos.js`, que antes apuntaba a una carpeta eliminada.
+- Se reestructuraron carpetas internas para mejor organización (`assets/css`, `assets/js`, `assets/images`, etc.).
+
+---
+
+## 📁 Estructura del Proyecto
+
+📦 online-marketplace
+┣ 📂 assets
+┃ ┣ 📂 css
+┃ ┃ ┗ style.css
+┃ ┣ 📂 js
+┃ ┃ ┣ productos.js ✅
+┃ ┃ ┗ script.js
+┃ ┣ 📂 images
+┃ ┃ ┗ arrow icons, productos, etc.
+┃ ┗ 📂 fonts
+┗ 📄 index.html
+
+
+---
+
+## 🛠 Tecnologías Utilizadas
+
+- HTML + CSS
+- JavaScript
+- jQuery
+- Bootstrap 5
+- Git y GitHub
+
+---
+
+## 🔗 Repositorio del Proyecto
+
+👉 [Acceder al repositorio en GitHub](https://github.com/mafermarmol-tes/marketplace-mfartesanias)
+
+---
+
+## 📸 Capturas del Proyecto
+
+> Se incluirán en el PDF de entrega, con evidencias antes y después de los cambios.
+
+---
+
+## 📌 Comentario Final
+
+Este proyecto fue desarrollado como parte del módulo “Diseño de Sitios Web” en la universidad. El objetivo fue aplicar buenas prácticas de desarrollo, control de versiones con Git y GitHub, y adaptar un código base a una propuesta estética y funcional completamente distinta.

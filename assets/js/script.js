@@ -18,33 +18,63 @@ $(function(){
 ===============
 */
 
-let product=[];
-let cart=[];
+// Reemplaza "manifestación/productos.js" con la ruta correcta si cambiaste de carpeta
+// Asegúrate que la variable `products` esté definida en productos.js
 
+let cart = [];
+let product = [];
 
-if(window.localStorage.getItem('cart')){
+// Verifica si ya existen productos en localStorage
+if (!window.localStorage.getItem('product')) {
+    window.localStorage.setItem('product', JSON.stringify(products));
+}
+
+product = JSON.parse(window.localStorage.getItem('product'));
+
+// Recuperar carrito del localStorage
+if (window.localStorage.getItem('cart')) {
     cart = JSON.parse(window.localStorage.getItem('cart'));
-    var cartTotal = 0;
-    cart.forEach((element, index) => {
-        cartTotal += parseInt(cart[index].quantity);
-    });
-
+    let cartTotal = cart.reduce((acc, item) => acc + parseInt(item.quantity), 0);
     $('#numItem').html(cartTotal);
 }
 
-if(window.localStorage.getItem('product')){
-    product = JSON.parse(window.localStorage.getItem('product'));
+// Mostrar productos
+if (product.length != 0) {
+  product.forEach(element => {
+    var large = `
+      <div class="col-lg-3 col-sm-6 mb-4">
+        <div class="card shadow-sm border-0 rounded h-100">
+          <div class="position-relative overflow-hidden rounded-top" style="height:200px;">
+            <img src="${element.photo || element.URL}" alt="${element.name}" class="w-100 h-100" style="object-fit: cover; transition: transform 0.3s;">
+            <div class="position-absolute top-0 start-0 bg-warning text-white px-2 py-1 small fw-bold text-uppercase">${element.tag}</div>
+            <div class="position-absolute bottom-0 end-0 m-2">
+              <a id="${element.id}" href="#" class="btn btn-sm btn-warning rounded-circle add-card" title="Agregar al carrito">
+                <i class="fa fa-cart-plus text-white"></i>
+              </a>
+            </div>
+          </div>
+          <div class="card-body text-center d-flex flex-column justify-content-between">
+            <h5 class="card-title mb-1">${element.name}</h5>
+            <p class="card-text small text-muted mb-2">${element.description}</p>
+            <h6 class="fw-bold mb-0">$${element.price}</h6>
+          </div>
+        </div>
+      </div>`;
+    
+    $('.product').prepend(large);
+  });
+
+  // Añadir efecto hover a las imágenes
+  $('.product').on('mouseenter', 'img', function() {
+    $(this).css('transform', 'scale(1.05)');
+  }).on('mouseleave', 'img', function() {
+    $(this).css('transform', 'scale(1)');
+  });
+
+} else {
+  $('.no-product').css('display', 'initial');
 }
 
-if(product.length != 0){
-    product.forEach(element => {
-        var large = `<div class="col-lg-3 col-sm-6" style="border: 1px solid #ffc515;"><div class="product-item"><div class="pi-pic"><div class="tag-sale">${element.tag}</div><img src="${element.URL}" alt=""><div class="pi-links"><a id="${element.id}" href="#" class="add-card"><i class="fa fa-cart-plus" aria-hidden="true"></i><span>ADD TO CART</span></a></div></div><div class="pi-text"><h6>$${element.price}</h6><a id="${element.id}" href="#?">${element.name}</a></div></div></div>`;
-        $('.product').prepend(large);
-    });
-}
-else{
-    $('.no-product').css('display', 'initial');
-}
 
 
 /*
@@ -57,8 +87,7 @@ $('#validationName').on('input', function(){
     var name = $(this).val();
     if(name.length == 0){
         $(this).addClass('is-invalid').removeClass('is-valid');
-    }
-    else{
+    } else {
         $(this).addClass('is-valid').removeClass('is-invalid');
     }
 });
@@ -67,49 +96,42 @@ $('#validationDescription').on('input', function(){
     var description = $(this).val();
     if(description.length < 10){
         $(this).addClass('is-invalid').removeClass('is-valid');
-    }
-    else{
+    } else {
         $(this).addClass('is-valid').removeClass('is-invalid');
     }
 });
 
 $('#validationURL').on('input', function(){
-
     if(/^(?:http(s)?:\/\/)?[\w.-]+(?:\.[\w\.-]+)+[\w\-\._~:/?#[\]@!\$&'\(\)\*\+,;=.]+$/i.test($(this).val())){
         $(this).addClass('is-valid').removeClass('is-invalid');
-    }
-    else{
+    } else {
         $(this).addClass('is-invalid').removeClass('is-valid');
     } 
 });
 
 $('#validationPrice').on('input', function(){
     var price = $(this).val();
-    if(parseInt(price)<=0 || price.length < 1){
+    if(parseFloat(price) <= 0 || price.length < 1){
         $(this).addClass('is-invalid').removeClass('is-valid');
-    }
-    else{
+    } else {
         $(this).addClass('is-valid').removeClass('is-invalid');
     }
 });
 
 $('#validationQuantity').on('input', function(){
     var quantity = $(this).val();
-    if(parseInt(quantity)<=0 || quantity.length < 1){
+    if(parseInt(quantity) <= 0 || quantity.length < 1){
         $(this).addClass('is-invalid').removeClass('is-valid');
-    }
-    else{
+    } else {
         $(this).addClass('is-valid').removeClass('is-invalid');
     }
 });
 
 $('.custom-select').on('input', function(){
     var tag = $('.custom-select option:selected').text();
-
-    if(tag == "Choose tag"){
+    if(tag === "Choose tag"){
         $(this).addClass('is-invalid').removeClass('is-valid');
-    }
-    else{
+    } else {
         $(this).addClass('is-valid').removeClass('is-invalid');
     }
 });
@@ -120,53 +142,63 @@ $('#submit').on('click', function(){
     var tag = $('.custom-select option:selected').text();
     var price = $('#validationPrice').val();
     var quantity = $('#validationQuantity').val();
-    var URL = $('#validationURL').val();
+    var photo = $('#validationURL').val(); // CAMBIO AQUÍ
     var id;
-    var totalProduct = product.length;
-    if(totalProduct==0){
-        id = 1110;
+
+    if(product.length === 0){
+        id = 1001;
         window.localStorage.setItem("ID", id);
     }
-    
-    if(name.length>0 && tag != "Choose tag" && (parseInt(price)>0 || price.length>=1) && (parseInt(quantity)>0 || quantity.length >= 1) && description.length >= 10 && /^(?:http(s)?:\/\/)?[\w.-]+(?:\.[\w\.-]+)+[\w\-\._~:/?#[\]@!\$&'\(\)\*\+,;=.]+$/i.test($('#validationURL').val())){
-        
-        id = parseInt(window.localStorage.getItem("ID"))+1;
+
+    if(name.length > 0 && tag !== "Choose tag" && parseFloat(price) > 0 && parseInt(quantity) > 0 && description.length >= 10 && /^(?:http(s)?:\/\/)?[\w.-]+(?:\.[\w\.-]+)+[\w\-\._~:/?#[\]@!\$&'\(\)\*\+,;=.]+$/i.test(photo)){
+
+        id = parseInt(window.localStorage.getItem("ID")) + 1;
         window.localStorage.setItem("ID", id);
-        
-        product.push({id: id, name: name, description: description, URL: URL, tag: tag, price: price, quantity: quantity})
+
+        product.push({id, name, description, photo, tag, price, quantity});
         window.localStorage.setItem('product', JSON.stringify(product));
 
-        
-
         $('.no-product').css({'cssText': 'display: none !important'});
-        var large = `<div class="col-lg-3 col-sm-6" style=""border: 1px solid #ffc515;><div class="product-item"><div class="pi-pic"><div class="tag-sale">${tag}</div><img src="${URL}" alt=""><div class="pi-links"><a id="${id}" href="#" class="add-card"><i class="fa fa-cart-plus" aria-hidden="true"></i><span>ADD TO CART</span></a></div></div><div class="pi-text"><h6>$${price}</h6><a id="${id}" href="#?">${name}</a></div></div></div>`;
-        $('.product').prepend(large);
+        var card = `
+        <div class="col-lg-3 col-sm-6" style="border: 1px solid #ffc515;">
+            <div class="product-item">
+                <div class="pi-pic">
+                    <div class="tag-sale">${tag}</div>
+                    <img src="${photo}" alt="">
+                    <div class="pi-links">
+                        <a id="${id}" href="#" class="add-card">
+                            <i class="fa fa-cart-plus" aria-hidden="true"></i>
+                            <span>ADD TO CART</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="pi-text">
+                    <h6>$${price}</h6>
+                    <a id="${id}" href="#?">${name}</a>
+                </div>
+            </div>
+        </div>`;
+        $('.product').prepend(card);
 
         location.reload();
         alertify.success('Product Added successfully!');
-    }
-    else{
-        if(name.length == 0){
+    } else {
+        if(name.length === 0){
             $('#validationName').addClass('is-invalid').removeClass('is-valid');
         }
-
         if(description.length < 10){
             $('#validationDescription').addClass('is-invalid').removeClass('is-valid');
         }
-
-        if(!/^(?:http(s)?:\/\/)?[\w.-]+(?:\.[\w\.-]+)+[\w\-\._~:/?#[\]@!\$&'\(\)\*\+,;=.]+$/i.test($(this).val())){
+        if(!/^(?:http(s)?:\/\/)?[\w.-]+(?:\.[\w\.-]+)+[\w\-\._~:/?#[\]@!\$&'\(\)\*\+,;=.]+$/i.test(photo)){
             $('#validationURL').addClass('is-invalid').removeClass('is-valid');
         }
-
-        if(parseInt(price)<=0 || price.length < 1){
+        if(parseFloat(price) <= 0){
             $('#validationPrice').addClass('is-invalid').removeClass('is-valid');
         }
-
-        if(parseInt(quantity)<=0 || quantity.length < 1){
+        if(parseInt(quantity) <= 0){
             $('#validationQuantity').addClass('is-invalid').removeClass('is-valid');
         }
-
-        if(tag == "Choose tag"){
+        if(tag === "Choose tag"){
             $('.custom-select').addClass('is-invalid').removeClass('is-valid');
         }
     }
@@ -176,7 +208,6 @@ $('#cancle').on('click', function(){
     $('.add-product').css("display", "none");
     $('.product-section').css('display', 'initial');
     $('.product-sectio').css('display', 'none');
-
     $('.cart-section').css('display', 'none');
     alertify.error('Cancelled!!');
 });
@@ -185,13 +216,8 @@ $('#addnewproduct').on('click', function(){
     $('.add-product').css("display", "initial");
     $('.product-section').css('display', 'none');
     $('.product-sectio').css('display', 'none');
-
     $('.cart-section').css('display', 'none');
-
 });
-
-
-
     
 
     /*------------------
